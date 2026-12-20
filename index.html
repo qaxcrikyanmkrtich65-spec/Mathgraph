@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MathGraph — 5–9-րդ դասարաններ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Intro -->
+  <div id="introScreen" class="intro-screen">
+    <canvas id="introCanvas"></canvas>
+    <div class="intro-overlay">
+      <img src="logo.png" alt="MathGraph" class="intro-logo-img" />
+      <h1 class="intro-title">Math<span>Graph</span></h1>
+      <p class="intro-tagline">Հասկանալ մաթեմատիկան և տեսնել կապերը</p>
+      <button id="startBtn" class="intro-btn">ՍԿՍԵԼ</button>
+    </div>
+  </div>
+
+  <!-- 1. Ընտրության էջ -->
+  <section id="pickerScreen" class="picker-screen hidden">
+    <div class="picker-card">
+      <div class="picker-head">
+        <img src="logo.png" alt="MathGraph" class="nav-logo" />
+        <div>
+          <h2>Ընտրիր ուղղությունը</h2>
+          <p>Բոլոր թեմաները բաց են։ Նախ ընտրիր դասարանը, գլուխը և թեման։</p>
+        </div>
+      </div>
+
+      <div class="picker-grid">
+        <div class="field">
+          <label for="pickGrade">1. Դասարան</label>
+          <select id="pickGrade"></select>
+        </div>
+        <div class="field">
+          <label for="pickChapter">2. Գլուխ</label>
+          <select id="pickChapter"></select>
+        </div>
+        <div class="field">
+          <label for="pickTopic">3. Թեմա</label>
+          <select id="pickTopic"></select>
+        </div>
+      </div>
+
+      <div class="picker-actions">
+        <button id="openMapBtn" class="primary-btn">Բացել քարտեզը</button>
+        <button id="openLessonDirectBtn" class="ghost-btn">Բացել թեման անմիջապես</button>
+        <button id="openAllMapBtn" class="ghost-btn">Ամբողջ 5–9 քարտեզը</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Քարտեզի էջ -->
+  <div id="mapPage" class="page hidden">
+    <header class="topbar">
+      <div class="brand">
+        <button id="backToPickerBtn" class="ghost-btn small">← Ընտրություն</button>
+        <div class="logo">
+          <img src="logo.png" alt="MathGraph" class="nav-logo" />
+          Math<span>Graph</span>
+        </div>
+        <input type="text" id="searchInput" placeholder="Որոնել թեմա..." />
+      </div>
+
+      <div class="filters" id="categoryFilters">
+        <button class="chip active" data-cat="all">Բոլորը</button>
+        <button class="chip" data-cat="algebra">Հանրահաշիվ</button>
+        <button class="chip" data-cat="geometry">Երկրաչափություն</button>
+        <button class="chip" data-cat="functions">Ֆունկցիաներ</button>
+        <button class="chip" data-cat="analysis">Հավան․ և տվյալներ</button>
+      </div>
+    </header>
+
+    <section class="map-viewport" id="mapViewport">
+      <div class="map-canvas" id="mapCanvas">
+        <svg id="edgesSvg"></svg>
+        <div id="nodesLayer"></div>
+      </div>
+
+      <div class="map-controls">
+        <button id="zoomInBtn">+</button>
+        <span id="zoomLabel">75%</span>
+        <button id="zoomOutBtn">−</button>
+        <button id="centerBtn">⌖</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- 3. Առանձին Դասագրքի Դասի Էջ -->
+  <main id="lessonPage" class="lesson-page hidden">
+    <header class="topbar">
+      <div class="brand">
+        <button id="backToMapBtn" class="primary-btn small">← Հետ դեպի քարտեզ</button>
+        <div class="lesson-crumb" id="lessonCrumb"></div>
+      </div>
+      <div class="lesson-nav-btns">
+        <button id="prevTopicBtn" class="ghost-btn small">← Նախորդ թեմա</button>
+        <button id="nextTopicBtn" class="ghost-btn small">Հաջորդ թեմա →</button>
+      </div>
+    </header>
+
+    <article class="book-container">
+      <div class="book-main">
+        <h1 id="bookTitle"></h1>
+        <div id="bookSections" class="book-sections"></div>
+
+        <section class="book-card hidden" id="mediaImageBox">
+          <h3>Նկարազարդում</h3>
+          <img id="lessonImage" class="lesson-media-img" src="" alt="Թեմայի նկար" />
+          <p id="lessonImageCaption" class="media-caption"></p>
+        </section>
+
+        <section class="book-card hidden" id="mediaVideoBox">
+          <h3>Վիդեոդաս</h3>
+          <div id="lessonVideoWrap" class="video-wrap"></div>
+        </section>
+
+        <section class="book-card hidden" id="interactiveBox">
+          <h3>Ինտերակտիվ գրաֆիկ</h3>
+          <canvas id="plotCanvas" width="640" height="240"></canvas>
+          <div class="sliders" id="plotSliders"></div>
+        </section>
+
+        <section class="book-card">
+          <h3>Ստուգման վարժություն</h3>
+          <p id="quizQuestion" class="quiz-q"></p>
+          <div class="quiz-row">
+            <input type="text" id="quizInput" placeholder="Գրիր պատասխանը..." />
+            <button id="checkBtn">Ստուգել</button>
+          </div>
+          <p class="feedback" id="quizFeedback"></p>
+        </section>
+      </div>
+
+      <aside class="book-side">
+        <section class="book-card board-card">
+          <div class="board-head">
+            <h3>Գրատախտակ</h3>
+            <div class="board-tools">
+              <button class="tool-btn active" data-color="#f8fafc" title="Սպիտակ">●</button>
+              <button class="tool-btn" data-color="#38bdf8" title="Կապույտ">●</button>
+              <button class="tool-btn" data-color="#fbbf24" title="Դեղին">●</button>
+              <button class="tool-btn" data-color="#34d399" title="Կանաչ">●</button>
+              <button id="eraserBtn" class="mini-tool">Ջնջիչ</button>
+              <button id="clearBoardBtn" class="mini-tool">Մաքրել</button>
+            </div>
+          </div>
+          <canvas id="boardCanvas" width="440" height="320"></canvas>
+        </section>
+
+        <section class="book-card">
+          <h3>Հիմնական բանաձև</h3>
+          <div class="formula-big" id="bookFormula"></div>
+        </section>
+      </aside>
+    </article>
+  </main>
+
+  <script src="grade5.js"></script>
+  <script src="grade6.js"></script>
+  <script src="grade7.js"></script>
+  <script src="grade8.js"></script>
+  <script src="grade9.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
